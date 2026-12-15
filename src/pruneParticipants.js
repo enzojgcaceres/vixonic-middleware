@@ -57,7 +57,11 @@ async function pruneParticipants(conversationId, adminId) {
     })
   );
 
-  const decision = resolveCustomerToKeep(participantsWithEmail, originalAuthorId);
+  const decision = resolveCustomerToKeep(
+    participantsWithEmail,
+    originalAuthorId,
+    conversation?.conversation_parts?.conversation_parts
+  );
 
   if (decision.ambiguous || decision.none) {
     return {

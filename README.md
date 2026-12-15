@@ -39,8 +39,25 @@ Devuelve:
 { "status": "pruned", "participant_count_after": 1 }
 ```
 
-`status` puede ser `pruned`, `skipped` (ya tenia 1 solo participante, o
-no se pudo identificar al autor original), o hay error 4xx/5xx.
+`status` puede ser `pruned`, `skipped` o `ambiguous`, o hay error 4xx/5xx.
+`reason` explica los casos sin poda:
+
+- `no_participants`: la conversacion no tiene contactos.
+- `no_external_contact`: ningun contacto externo con email (todos internos,
+  sin email, o fallo la lectura del contacto). No se manda CSAT.
+- `no_external_reply`: hay varios contactos externos, la conversacion la
+  inicio un agente y ningun externo respondio nunca. No se manda CSAT;
+  el Workflow deriva a revision humana.
+
+### A quien se le deja el CSAT
+
+1. Si queda un solo contacto externo, a ese.
+2. Si hay varios y `source.author` es uno de ellos (lo inicio el cliente), al autor.
+3. Si hay varios y lo inicio un agente, al ultimo externo que actuo en la
+   conversacion (segun `conversation_parts`).
+4. Si ninguno respondio, a nadie (`no_external_reply`).
+
+Contactos sin email no son candidatos. `INTERNAL_DOMAINS` incluye subdominios.
 
 ## Setup local
 

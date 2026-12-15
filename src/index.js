@@ -29,6 +29,7 @@ app.post('/intercom/prune-participants', async (req, res) => {
     // participant_count_after y branchear en el success path.
     return res.status(200).json({
       status: result.status,
+      reason: result.reason ?? null,
       participant_count_after: result.participant_count_after ?? null,
       removed: result.removed ?? [],
       failed: result.failed ?? [],

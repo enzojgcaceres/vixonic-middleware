@@ -44,7 +44,11 @@ async function main() {
     console.log(`  - ${p.id} (${p.type || 'sin tipo'}) ${p.email || '(sin email)'}`)
   );
 
-  const decision = resolveCustomerToKeep(participantsWithEmail, originalAuthor?.id);
+  const decision = resolveCustomerToKeep(
+    participantsWithEmail,
+    originalAuthor?.id,
+    conversation?.conversation_parts?.conversation_parts
+  );
 
   if (decision.none) {
     console.log(`\n⚠️  Ningun contacto externo (${decision.reason}). Revisar manualmente antes de correr el flujo real.`);
@@ -52,7 +56,7 @@ async function main() {
   }
 
   if (decision.ambiguous) {
-    console.log(`\n⚠️  Ambiguo (${decision.reason}), hay mas de un contacto externo candidato:`);
+    console.log(`\n⚠️  Ambiguo (${decision.reason}): ningun contacto externo respondio. No se mandaria CSAT (revision humana). Candidatos:`);
     decision.candidates.forEach((id) => console.log(`  - ${id}`));
     console.log('Revisar manualmente antes de correr el flujo real.');
     return;
